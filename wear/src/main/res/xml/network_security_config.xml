@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Allows local Wi-Fi HTTP pull transfers from the phone's ephemeral Ktor server. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

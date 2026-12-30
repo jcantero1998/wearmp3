@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle outer watch ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,24 A30,30 0 1,1 53.99,24 Z"
+        android:strokeWidth="4"
+        android:strokeColor="#1F3B4D" />
+    <!-- Headphones / audio arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M36,56 A18,18 0 0,1 72,56"
+        android:strokeWidth="5"
+        android:strokeColor="#4CE0B3"
+        android:strokeLineCap="round" />
+    <!-- Left earcup -->
+    <path
+        android:fillColor="#4CE0B3"
+        android:pathData="M32,54 C32,51.8 33.8,50 36,50 L37,50 C39.2,50 41,51.8 41,54 L41,65 C41,67.2 39.2,69 37,69 L36,69 C33.8,69 32,67.2 32,65 Z" />
+    <!-- Right earcup -->
+    <path
+        android:fillColor="#4CE0B3"
+        android:pathData="M67,54 C67,51.8 68.8,50 71,50 L72,50 C74.2,50 76,51.8 76,54 L76,65 C76,67.2 74.2,69 72,69 L71,69 C68.8,69 67,67.2 67,65 Z" />
+    <!-- Centered play triangle -->
+    <path
+        android:fillColor="#B7F07A"
+        android:pathData="M49,50 L64,59 L49,68 Z" />
+</vector>
