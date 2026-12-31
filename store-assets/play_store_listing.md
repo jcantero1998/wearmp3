@@ -16,7 +16,8 @@
 > Guarda una copia segura de `upload-keystore.jks` y `keystore.properties` fuera del repositorio. Nunca los subas a Git.
 
 ## Datos básicos en Play Console
-- **Nombre de la app:** `WearMP3`
+- **Nombre en el icono (launcher `app_name` en móvil y reloj):** `WearMP3`
+- **Título en Google Play Store (ASO, 29/30 caracteres):** `WearMP3: Podcasts MP3 Wear OS`
 - **Application ID:** `com.wearmp3.app`
 - **Categoría:** Música y audio (*Music & Audio*)
 - **Email de contacto:** `jcantero1998@gmail.com`
@@ -27,6 +28,9 @@
 ---
 
 ## Ficha en Español (`es-ES`)
+
+### Título (29/30 caracteres — ASO)
+`WearMP3: Podcasts MP3 Wear OS`
 
 ### Descripción breve (78/80 caracteres)
 `Envía podcasts MP3 por Wi-Fi a tu Wear OS y escúchalos corriendo sin el móvil.`
@@ -54,6 +58,9 @@ Sin cuentas, sin anuncios, sin servidores externos y sin permisos invasivos: sel
 ---
 
 ## English Listing (`en-US`)
+
+### Title (29/30 chars — ASO)
+`WearMP3: Podcasts MP3 Wear OS`
 
 ### Short description (77/80 chars)
 `Send MP3 podcasts over Wi-Fi to Wear OS and listen while running phone-free.`
