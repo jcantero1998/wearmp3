@@ -21,8 +21,8 @@ android {
         applicationId = "com.wearmp3.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1001
-        versionName = "1.0.0"
+        versionCode = 1002
+        versionName = "1.0.1"
     }
 
     signingConfigs {
@@ -69,6 +69,12 @@ android {
                 "META-INF/INDEX.LIST",
                 "META-INF/io.netty.versions.properties",
             )
+        }
+    }
+
+    bundle {
+        language {
+            enableSplit = false
         }
     }
 }

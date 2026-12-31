@@ -34,8 +34,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.wearmp3.mobile.R
 import com.wearmp3.shared.model.WatchEpisodeSummary
 import com.wearmp3.shared.model.WatchLibraryState
 
@@ -85,12 +89,12 @@ fun OnWatchTab(
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
-                            text = "Biblioteca del reloj vacía",
+                            text = stringResource(R.string.watch_library_empty_title),
                             style = MaterialTheme.typography.titleMedium,
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Cuando transfieras episodios, aparecerán aquí con su progreso de escucha y espacio libre.",
+                            text = stringResource(R.string.watch_library_empty_body),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -111,8 +115,8 @@ fun OnWatchTab(
     pendingDelete?.let { target ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("¿Borrar del reloj?") },
-            text = { Text("Se eliminará \"${target.title}\" del almacenamiento del reloj.") },
+            title = { Text(stringResource(R.string.dialog_delete_title)) },
+            text = { Text(stringResource(R.string.dialog_delete_message, target.title)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -120,12 +124,12 @@ fun OnWatchTab(
                         pendingDelete = null
                     },
                 ) {
-                    Text("Borrar")
+                    Text(stringResource(R.string.action_delete))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { pendingDelete = null }) {
-                    Text("Cancelar")
+                    Text(stringResource(R.string.action_cancel))
                 }
             },
         )
@@ -145,6 +149,7 @@ private fun WatchStorageCard(
     } else {
         0f
     }
+    val episodesText = pluralStringResource(R.plurals.episode_count, episodeCount, episodeCount)
 
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -160,14 +165,19 @@ private fun WatchStorageCard(
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Almacenamiento del reloj",
+                        text = stringResource(R.string.watch_storage_title),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text(
                         text = if (totalBytes > 0L) {
-                            "${formatBytes(freeBytes)} libres de ${formatBytes(totalBytes)} · $episodeCount episodios"
+                            stringResource(
+                                R.string.watch_storage_summary,
+                                formatBytes(freeBytes),
+                                formatBytes(totalBytes),
+                                episodesText,
+                            )
                         } else {
-                            "Pendiente de sincronización · $episodeCount episodios"
+                            stringResource(R.string.watch_storage_pending, episodesText)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -179,7 +189,7 @@ private fun WatchStorageCard(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Refresh,
-                        contentDescription = "Sincronizar",
+                        contentDescription = stringResource(R.string.action_sync),
                         modifier = Modifier.size(16.dp),
                     )
                 }
@@ -201,6 +211,7 @@ private fun WatchEpisodeCard(
     enabledDelete: Boolean,
     onDeleteClick: () -> Unit,
 ) {
+    val context = LocalContext.current
     val progressFraction = if (episode.durationMs > 0L) {
         (episode.positionMs.toFloat() / episode.durationMs.toFloat()).coerceIn(0f, 1f)
     } else {
@@ -221,9 +232,9 @@ private fun WatchEpisodeCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                     val remaining = if (episode.isCompleted) {
-                        "Completado"
+                        stringResource(R.string.episode_completed)
                     } else {
-                        formatRemainingMs(episode.positionMs, episode.durationMs)
+                        formatRemainingMs(context, episode.positionMs, episode.durationMs)
                     }
                     val subtitle = buildString {
                         if (episode.artist.isNotBlank()) {
@@ -251,7 +262,7 @@ private fun WatchEpisodeCard(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.DeleteOutline,
-                        contentDescription = "Borrar del reloj",
+                        contentDescription = stringResource(R.string.content_desc_delete_watch),
                     )
                 }
             }

@@ -1,5 +1,6 @@
 package com.wearmp3.wear.ui
 
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -43,6 +46,7 @@ import androidx.wear.compose.material.TimeText
 import androidx.wear.compose.material.ToggleChip
 import androidx.wear.compose.material.Vignette
 import androidx.wear.compose.material.VignettePosition
+import com.wearmp3.wear.R
 import com.wearmp3.wear.data.EpisodeEntity
 
 @Composable
@@ -70,7 +74,7 @@ fun EpisodeListScreen(
             item {
                 ListHeader {
                     Text(
-                        text = "WearMP3",
+                        text = stringResource(R.string.app_name),
                         style = MaterialTheme.typography.title3,
                         color = MaterialTheme.colors.primary,
                     )
@@ -84,14 +88,16 @@ fun EpisodeListScreen(
                         onClick = onResumeActiveClick,
                         label = {
                             Text(
-                                text = "Reproduciendo",
+                                text = stringResource(R.string.now_playing),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         },
                         secondaryLabel = {
                             Text(
-                                text = playbackUiState.title.ifBlank { "Volver al reproductor" },
+                                text = playbackUiState.title.ifBlank {
+                                    stringResource(R.string.return_to_player)
+                                },
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -99,7 +105,7 @@ fun EpisodeListScreen(
                         icon = {
                             Icon(
                                 imageVector = Icons.Rounded.GraphicEq,
-                                contentDescription = "Reproduciendo",
+                                contentDescription = stringResource(R.string.now_playing),
                                 modifier = Modifier.size(20.dp),
                             )
                         },
@@ -124,13 +130,13 @@ fun EpisodeListScreen(
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = "Sin episodios",
+                            text = stringResource(R.string.empty_episodes_title),
                             style = MaterialTheme.typography.title3,
                             textAlign = TextAlign.Center,
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Envía MP3 desde WearMP3 en tu móvil.",
+                            text = stringResource(R.string.empty_episodes_body),
                             style = MaterialTheme.typography.caption2,
                             color = MaterialTheme.colors.onSurfaceVariant,
                             textAlign = TextAlign.Center,
@@ -156,7 +162,7 @@ fun EpisodeListScreen(
                     onCheckedChange = onToggleAutoDelete,
                     label = {
                         Text(
-                            text = "Auto-borrar (98%)",
+                            text = stringResource(R.string.auto_delete_toggle),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -176,6 +182,7 @@ private fun EpisodeRowCard(
     isActive: Boolean,
     onClick: () -> Unit,
 ) {
+    val context = LocalContext.current
     val progressFraction = if (episode.durationMs > 0L) {
         (episode.positionMs.toFloat() / episode.durationMs.toFloat()).coerceIn(0f, 1f)
     } else {
@@ -211,7 +218,7 @@ private fun EpisodeRowCard(
             if (episode.isCompleted) {
                 Icon(
                     imageVector = Icons.Rounded.CheckCircle,
-                    contentDescription = "Completado",
+                    contentDescription = stringResource(R.string.episode_completed),
                     tint = MaterialTheme.colors.primary,
                     modifier = Modifier.size(16.dp),
                 )
@@ -221,9 +228,9 @@ private fun EpisodeRowCard(
         Spacer(modifier = Modifier.height(3.dp))
 
         val remainingLabel = if (episode.isCompleted) {
-            "Completado"
+            stringResource(R.string.episode_completed)
         } else {
-            formatRemainingTime(episode.positionMs, episode.durationMs)
+            formatRemainingTime(context, episode.positionMs, episode.durationMs)
         }
         val subtitle = buildString {
             append(remainingLabel)
@@ -261,16 +268,16 @@ private fun EpisodeRowCard(
     }
 }
 
-fun formatRemainingTime(positionMs: Long, durationMs: Long): String {
-    if (durationMs <= 0L) return "-- min"
+fun formatRemainingTime(context: Context, positionMs: Long, durationMs: Long): String {
+    if (durationMs <= 0L) return context.getString(R.string.duration_unknown_min)
     val remainingMs = (durationMs - positionMs).coerceAtLeast(0L)
     val totalSeconds = remainingMs / 1_000L
     val hours = totalSeconds / 3_600L
     val minutes = (totalSeconds % 3_600L) / 60L
     val seconds = totalSeconds % 60L
     return when {
-        hours > 0L -> "${hours}h ${minutes}m rest."
-        minutes > 0L -> "${minutes} min rest."
-        else -> "${seconds}s rest."
+        hours > 0L -> context.getString(R.string.remaining_hours_mins, hours, minutes)
+        minutes > 0L -> context.getString(R.string.remaining_mins, minutes)
+        else -> context.getString(R.string.remaining_secs, seconds)
     }
 }

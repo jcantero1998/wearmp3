@@ -64,15 +64,15 @@ class OkHttpEpisodeDownloader(
                     return@withContext
                 }
                 tempFile.delete()
-                throw IOException("HTTP 416 Range Not Satisfiable para ${file.id}")
+                throw IOException("HTTP 416 Range Not Satisfiable for ${file.id}")
             }
 
             if (!response.isSuccessful) {
-                throw IOException("HTTP $code al descargar ${file.id}")
+                throw IOException("HTTP $code downloading ${file.id}")
             }
 
             val append = code == 206 && resumeOffset > 0L
-            val body = response.body ?: throw IOException("Respuesta vacía para ${file.id}")
+            val body = response.body ?: throw IOException("Empty response body for ${file.id}")
             val expectedTotal = if (file.sizeBytes > 0L) {
                 file.sizeBytes
             } else {

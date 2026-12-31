@@ -4,7 +4,8 @@ Proyecto Android nativo en Kotlin (single repo, multimódulo) para transferir po
 
 - **Application ID (compartido):** `com.wearmp3.app`
 - **Módulos:** `:shared`, `:mobile`, `:wear`
-- **Versiones actuales:** `:mobile` `1.0.0` (`versionCode = 1001`), `:wear` `1.0.0` (`versionCode = 2001`)
+- **Idiomas:** Inglés (`en`, por defecto) y Español (`es`) con `locales_config.xml` y `bundle.language.enableSplit = false`
+- **Versiones actuales:** `:mobile` `1.0.1` (`versionCode = 1002`), `:wear` `1.0.1` (`versionCode = 2002`)
 
 ---
 

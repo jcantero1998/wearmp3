@@ -14,6 +14,7 @@ import androidx.core.app.ServiceCompat
 import com.google.android.gms.wearable.Wearable
 import com.wearmp3.shared.model.TransferOffer
 import com.wearmp3.shared.serialization.WearJson
+import com.wearmp3.wear.R
 import com.wearmp3.wear.WearMp3Application
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -35,7 +36,7 @@ class WatchTransferForegroundService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        startInForeground(buildNotification("Recibiendo audio..."))
+        startInForeground(buildNotification(getString(R.string.notification_receiving_audio)))
         val container = WearMp3Application.from(this)
 
         when (intent?.action) {
@@ -63,7 +64,7 @@ class WatchTransferForegroundService : Service() {
                 activeOfferJob = serviceScope.launch {
                     val wakeLock = acquireTransferWakeLock()
                     try {
-                        updateNotification("Descargando vía Wi-Fi...")
+                        updateNotification(getString(R.string.notification_downloading_wifi))
                         container.transferCoordinator.handleTransferOffer(senderNodeId, offer)
                     } finally {
                         releaseWakeLockSafely(wakeLock)
@@ -86,7 +87,7 @@ class WatchTransferForegroundService : Service() {
                 serviceScope.launch {
                     val wakeLock = acquireTransferWakeLock()
                     try {
-                        updateNotification("Recibiendo vía Bluetooth...")
+                        updateNotification(getString(R.string.notification_receiving_bluetooth))
                         val inputStream = channelClient.getInputStream(entry.channel).await()
                         inputStream.use { stream ->
                             container.transferCoordinator.handleChannelStream(
@@ -161,7 +162,7 @@ class WatchTransferForegroundService : Service() {
     private fun buildNotification(text: String): Notification =
         NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.stat_sys_download)
-            .setContentTitle("WearMP3")
+            .setContentTitle(getString(R.string.app_name))
             .setContentText(text)
             .setOngoing(true)
             .build()
@@ -169,7 +170,7 @@ class WatchTransferForegroundService : Service() {
     private fun ensureNotificationChannel() {
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Descargas WearMP3",
+            getString(R.string.notification_channel_downloads),
             NotificationManager.IMPORTANCE_LOW,
         )
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)

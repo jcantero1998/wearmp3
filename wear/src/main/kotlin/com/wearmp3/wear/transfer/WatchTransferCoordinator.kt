@@ -78,7 +78,7 @@ class WatchTransferCoordinator(
                 senderNodeId = senderNodeId,
                 sessionId = offer.sessionId,
                 files = offer.files,
-                reason = "Teléfono sin IP Wi-Fi local disponible",
+                reason = "Phone has no local Wi-Fi IP available",
             )
             return
         }
@@ -96,7 +96,7 @@ class WatchTransferCoordinator(
                 senderNodeId = senderNodeId,
                 sessionId = offer.sessionId,
                 files = offer.files,
-                reason = "Timeout solicitando red TRANSPORT_WIFI",
+                reason = "Timeout requesting TRANSPORT_WIFI network",
             )
             return
         }
@@ -112,7 +112,7 @@ class WatchTransferCoordinator(
                         senderNodeId = senderNodeId,
                         sessionId = offer.sessionId,
                         file = file,
-                        reason = "Conexión HTTP Wi-Fi no disponible",
+                        reason = "Local Wi-Fi HTTP connection unavailable",
                     )
                     continue
                 }
@@ -200,7 +200,7 @@ class WatchTransferCoordinator(
                         senderNodeId = senderNodeId,
                         sessionId = offer.sessionId,
                         file = file,
-                        reason = io.message ?: "Error HTTP Wi-Fi",
+                        reason = io.message ?: "Wi-Fi HTTP error",
                     )
                 }
             }
@@ -324,7 +324,7 @@ class WatchTransferCoordinator(
                         totalBytes = totalExpected,
                         status = TransferStatus.FAILED,
                         transport = TransferTransport.BLUETOOTH_CHANNEL,
-                        errorMessage = t.message ?: "Error recibiendo canal Bluetooth",
+                        errorMessage = t.message ?: "Bluetooth channel receive error",
                     ),
                 )
             }

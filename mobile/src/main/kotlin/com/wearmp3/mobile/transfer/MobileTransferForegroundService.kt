@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
+import com.wearmp3.mobile.R
 import com.wearmp3.mobile.WearMp3MobileApplication
 import com.wearmp3.shared.model.TransferStatus
 import com.wearmp3.shared.model.TransferTransport
@@ -78,10 +79,12 @@ class MobileTransferForegroundService : Service() {
     }
 
     private fun buildNotification(state: TransferSessionState): Notification {
-        val transportLabel = when (state.activeTransport) {
-            TransferTransport.WIFI_HTTP -> "Wi-Fi (rápido)"
-            TransferTransport.BLUETOOTH_CHANNEL -> "Bluetooth (fallback)"
-        }
+        val transportLabel = getString(
+            when (state.activeTransport) {
+                TransferTransport.WIFI_HTTP -> R.string.transport_wifi_fast
+                TransferTransport.BLUETOOTH_CHANNEL -> R.string.transport_bluetooth_fallback
+            },
+        )
         val items = state.progressByFileId.values
         val completed = items.count { it.status == TransferStatus.COMPLETED }
         val total = items.size
@@ -98,21 +101,24 @@ class MobileTransferForegroundService : Service() {
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.stat_sys_upload)
-            .setContentTitle("WearMP3 · $transportLabel")
+            .setContentTitle(getString(R.string.notification_transfer_title, transportLabel))
             .setContentText(
-                if (total > 0) "$completed/$total archivos · $averagePercent%"
-                else "Preparando transferencia...",
+                if (total > 0) {
+                    getString(R.string.notification_transfer_progress, completed, total, averagePercent)
+                } else {
+                    getString(R.string.notification_transfer_preparing)
+                },
             )
             .setProgress(100, averagePercent, total == 0)
             .setOngoing(true)
-            .addAction(0, "Cancelar", cancelIntent)
+            .addAction(0, getString(R.string.action_cancel), cancelIntent)
             .build()
     }
 
     private fun ensureNotificationChannel() {
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Transferencias WearMP3",
+            getString(R.string.notification_channel_transfers),
             NotificationManager.IMPORTANCE_LOW,
         )
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)

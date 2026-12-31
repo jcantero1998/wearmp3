@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WearMP3</string>
+
+    <!-- Library screen -->
+    <string name="now_playing">Reproduciendo</string>
+    <string name="return_to_player">Volver al reproductor</string>
+    <string name="empty_episodes_title">Sin episodios</string>
+    <string name="empty_episodes_body">Envía MP3 desde WearMP3 en tu móvil.</string>
+    <string name="auto_delete_toggle">Auto-borrar (98%)</string>
+    <string name="episode_completed">Completado</string>
+
+    <!-- Player screen -->
+    <string name="no_episode">Sin episodio</string>
+    <string name="label_offload">Offload</string>
+    <string name="action_delete_episode">Borrar episodio</string>
+    <string name="dialog_delete_title">¿Borrar episodio?</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Borrar</string>
+
+    <!-- Time formatting -->
+    <string name="duration_unknown_min">-- min</string>
+    <string name="remaining_hours_mins">%1$dh %2$dm rest.</string>
+    <string name="remaining_mins">%1$d min rest.</string>
+    <string name="remaining_secs">%1$ds rest.</string>
+
+    <!-- Foreground transfer service notifications -->
+    <string name="notification_channel_downloads">Descargas WearMP3</string>
+    <string name="notification_receiving_audio">Recibiendo audio…</string>
+    <string name="notification_downloading_wifi">Descargando vía Wi-Fi…</string>
+    <string name="notification_receiving_bluetooth">Recibiendo vía Bluetooth…</string>
+</resources>

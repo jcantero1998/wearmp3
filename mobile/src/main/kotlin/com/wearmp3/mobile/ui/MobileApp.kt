@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.SendToMobile
+import androidx.compose.material.icons.automirrored.rounded.SendToMobile
 import androidx.compose.material.icons.rounded.Watch
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -30,8 +30,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.wearmp3.mobile.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -61,11 +63,13 @@ fun MobileApp(
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text("WearMP3") },
+                    title = { Text(stringResource(R.string.app_name)) },
                     actions = {
                         val connected = connectedNodes.isNotEmpty()
                         Text(
-                            text = if (connected) "Conectado" else "Sin reloj",
+                            text = stringResource(
+                                if (connected) R.string.status_connected else R.string.status_disconnected,
+                            ),
                             style = MaterialTheme.typography.labelMedium,
                             color = if (connected) {
                                 MaterialTheme.colorScheme.primary
@@ -83,14 +87,14 @@ fun MobileApp(
                     NavigationBarItem(
                         selected = selectedTab == 0,
                         onClick = { selectedTab = 0 },
-                        icon = { Icon(Icons.Rounded.SendToMobile, contentDescription = null) },
-                        label = { Text("Enviar al reloj") },
+                        icon = { Icon(Icons.AutoMirrored.Rounded.SendToMobile, contentDescription = null) },
+                        label = { Text(stringResource(R.string.tab_send_to_watch)) },
                     )
                     NavigationBarItem(
                         selected = selectedTab == 1,
                         onClick = { selectedTab = 1 },
                         icon = { Icon(Icons.Rounded.Watch, contentDescription = null) },
-                        label = { Text("En el reloj") },
+                        label = { Text(stringResource(R.string.tab_on_watch)) },
                     )
                 }
             },
@@ -117,12 +121,12 @@ fun MobileApp(
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(
-                                text = "Permisos de notificación / red local pendientes",
+                                text = stringResource(R.string.permissions_pending_message),
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.weight(1f),
                             )
                             TextButton(onClick = onRequestPermissions) {
-                                Text("Conceder")
+                                Text(stringResource(R.string.action_grant))
                             }
                         }
                     }

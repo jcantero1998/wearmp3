@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.AP
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.wearmp3.mobile.R
 import com.wearmp3.mobile.WearMp3MobileApplication
 import com.wearmp3.mobile.data.AudioMetadataExtractor
 import com.wearmp3.mobile.transfer.MobileDataLayerClient
@@ -80,7 +81,7 @@ class MobileViewModel(
                 }
 
                 if (imported.isEmpty()) {
-                    _statusMessage.value = "No se pudieron leer los archivos seleccionados."
+                    _statusMessage.value = getApplication<Application>().getString(R.string.msg_import_failed)
                 } else {
                     _selectedItems.update { current ->
                         val byId = LinkedHashMap<String, TransferSourceItem>()
@@ -89,11 +90,11 @@ class MobileViewModel(
                         byId.values.toList()
                     }
                     val count = imported.size
-                    _statusMessage.value = if (count == 1) {
-                        "1 audio añadido a la cola."
-                    } else {
-                        "$count audios añadidos a la cola."
-                    }
+                    _statusMessage.value = getApplication<Application>().resources.getQuantityString(
+                        R.plurals.audios_added_to_queue,
+                        count,
+                        count,
+                    )
                 }
             } finally {
                 _isImporting.value = false
@@ -110,14 +111,15 @@ class MobileViewModel(
     }
 
     fun sendSelectedToWatch() {
+        val app = getApplication<Application>()
         val node = connectedNodes.value.firstOrNull()
         if (node == null) {
-            _statusMessage.value = "Conecta tu Pixel Watch antes de enviar."
+            _statusMessage.value = app.getString(R.string.msg_connect_watch_first)
             return
         }
         val items = _selectedItems.value
         if (items.isEmpty()) {
-            _statusMessage.value = "Selecciona al menos un archivo MP3."
+            _statusMessage.value = app.getString(R.string.msg_select_at_least_one)
             return
         }
         viewModelScope.launch {
@@ -133,28 +135,40 @@ class MobileViewModel(
     }
 
     fun deleteEpisodeOnWatch(episodeId: String) {
+        val app = getApplication<Application>()
         val node = connectedNodes.value.firstOrNull()
         if (node == null) {
-            _statusMessage.value = "Reloj no conectado para borrar el episodio."
+            _statusMessage.value = app.getString(R.string.msg_watch_not_connected_delete)
             return
         }
         viewModelScope.launch {
             runCatching { dataLayerClient.requestDeleteEpisode(node.id, episodeId) }
-                .onSuccess { _statusMessage.value = "Solicitud de borrado enviada al reloj." }
-                .onFailure { _statusMessage.value = "Error enviando borrado: ${it.message}" }
+                .onSuccess { _statusMessage.value = app.getString(R.string.msg_delete_request_sent) }
+                .onFailure {
+                    _statusMessage.value = app.getString(
+                        R.string.msg_delete_request_error,
+                        it.message.orEmpty(),
+                    )
+                }
         }
     }
 
     fun requestWatchLibrarySync() {
+        val app = getApplication<Application>()
         val node = connectedNodes.value.firstOrNull()
         if (node == null) {
-            _statusMessage.value = "Reloj no conectado."
+            _statusMessage.value = app.getString(R.string.msg_watch_not_connected)
             return
         }
         viewModelScope.launch {
             runCatching { dataLayerClient.requestLibrarySync(node.id) }
-                .onSuccess { _statusMessage.value = "Sincronización solicitada." }
-                .onFailure { _statusMessage.value = "No se pudo sincronizar: ${it.message}" }
+                .onSuccess { _statusMessage.value = app.getString(R.string.msg_sync_requested) }
+                .onFailure {
+                    _statusMessage.value = app.getString(
+                        R.string.msg_sync_error,
+                        it.message.orEmpty(),
+                    )
+                }
         }
     }
 

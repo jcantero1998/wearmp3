@@ -13,11 +13,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.AudioFile
 import androidx.compose.material.icons.rounded.Bluetooth
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.Send
 import androidx.compose.material.icons.rounded.Watch
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.AssistChip
@@ -33,8 +33,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.wearmp3.mobile.R
 import com.wearmp3.mobile.transfer.WatchNodeInfo
 import com.wearmp3.shared.model.TransferProgress
 import com.wearmp3.shared.model.TransferStatus
@@ -86,7 +88,7 @@ fun SendToWatchTab(
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(modifier = Modifier.size(6.dp))
-                    Text("Seleccionar MP3")
+                    Text(stringResource(R.string.action_pick_mp3))
                 }
 
                 if (transferSession.isActive) {
@@ -100,7 +102,7 @@ fun SendToWatchTab(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(modifier = Modifier.size(6.dp))
-                        Text("Cancelar")
+                        Text(stringResource(R.string.action_cancel))
                     }
                 } else {
                     Button(
@@ -109,12 +111,12 @@ fun SendToWatchTab(
                         modifier = Modifier.weight(1f),
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Send,
+                            imageVector = Icons.AutoMirrored.Rounded.Send,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(modifier = Modifier.size(6.dp))
-                        Text("Enviar al reloj")
+                        Text(stringResource(R.string.action_send_to_watch))
                     }
                 }
             }
@@ -148,12 +150,12 @@ fun SendToWatchTab(
                         )
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
-                            text = "Sin audios en cola",
+                            text = stringResource(R.string.empty_queue_title),
                             style = MaterialTheme.typography.titleMedium,
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Pulsa \"Seleccionar MP3\" o comparte audios desde Telegram, tu navegador o gestor de archivos.",
+                            text = stringResource(R.string.empty_queue_body),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -208,17 +210,19 @@ private fun WatchConnectionCard(
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = activeNode?.displayName ?: "Reloj no conectado",
+                        text = activeNode?.displayName ?: stringResource(R.string.watch_not_connected),
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = if (activeNode != null) {
-                            "Listo para transferir por Wi-Fi local (con fallback Bluetooth)"
-                        } else {
-                            "Comprueba que WearMP3 esté instalado y vinculado en tu Pixel Watch"
-                        },
+                        text = stringResource(
+                            if (activeNode != null) {
+                                R.string.watch_ready_subtitle
+                            } else {
+                                R.string.watch_disconnected_subtitle
+                            },
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -232,7 +236,11 @@ private fun WatchConnectionCard(
                     onClick = {},
                     enabled = false,
                     label = {
-                        Text(if (isWifi) "Wi-Fi (rápido)" else "Bluetooth (fallback)")
+                        Text(
+                            stringResource(
+                                if (isWifi) R.string.transport_wifi_fast else R.string.transport_bluetooth_fallback,
+                            ),
+                        )
                     },
                     leadingIcon = {
                         Icon(
@@ -299,7 +307,7 @@ private fun SelectedAudioCard(
                     IconButton(onClick = onRemove) {
                         Icon(
                             imageVector = Icons.Rounded.Close,
-                            contentDescription = "Quitar",
+                            contentDescription = stringResource(R.string.action_remove),
                         )
                     }
                 }
@@ -316,12 +324,18 @@ private fun SelectedAudioCard(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    val transportName = when (progress.transport) {
-                        TransferTransport.WIFI_HTTP -> "Wi-Fi"
-                        TransferTransport.BLUETOOTH_CHANNEL -> "Bluetooth"
-                    }
+                    val transportName = stringResource(
+                        when (progress.transport) {
+                            TransferTransport.WIFI_HTTP -> R.string.transport_wifi_short
+                            TransferTransport.BLUETOOTH_CHANNEL -> R.string.transport_bluetooth_short
+                        },
+                    )
                     Text(
-                        text = "${statusLabel(progress.status)} · $transportName",
+                        text = stringResource(
+                            R.string.transfer_progress_line,
+                            stringResource(statusLabelRes(progress.status)),
+                            transportName,
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         color = if (progress.status == TransferStatus.FAILED) {
                             MaterialTheme.colorScheme.error
@@ -346,12 +360,12 @@ private fun SelectedAudioCard(
     }
 }
 
-private fun statusLabel(status: TransferStatus): String = when (status) {
-    TransferStatus.QUEUED -> "En cola"
-    TransferStatus.CONNECTING -> "Conectando"
-    TransferStatus.TRANSFERRING -> "Transfiriendo"
-    TransferStatus.COMPLETED -> "Completado"
-    TransferStatus.FALLBACK_REQUESTED -> "Cambiando a Bluetooth"
-    TransferStatus.FAILED -> "Error"
-    TransferStatus.CANCELLED -> "Cancelado"
+private fun statusLabelRes(status: TransferStatus): Int = when (status) {
+    TransferStatus.QUEUED -> R.string.transfer_status_queued
+    TransferStatus.CONNECTING -> R.string.transfer_status_connecting
+    TransferStatus.TRANSFERRING -> R.string.transfer_status_transferring
+    TransferStatus.COMPLETED -> R.string.transfer_status_completed
+    TransferStatus.FALLBACK_REQUESTED -> R.string.transfer_status_fallback
+    TransferStatus.FAILED -> R.string.transfer_status_failed
+    TransferStatus.CANCELLED -> R.string.transfer_status_cancelled
 }

@@ -1,5 +1,7 @@
 package com.wearmp3.mobile.ui
 
+import android.content.Context
+import com.wearmp3.mobile.R
 import java.util.Locale
 
 fun formatBytes(bytes: Long): String {
@@ -28,15 +30,15 @@ fun formatDurationMs(ms: Long): String {
     }
 }
 
-fun formatRemainingMs(positionMs: Long, durationMs: Long): String {
-    if (durationMs <= 0L) return "-- min"
+fun formatRemainingMs(context: Context, positionMs: Long, durationMs: Long): String {
+    if (durationMs <= 0L) return context.getString(R.string.duration_unknown_min)
     val remainingMs = (durationMs - positionMs).coerceAtLeast(0L)
     val totalMinutes = remainingMs / 60_000L
     val hours = totalMinutes / 60L
     val minutes = totalMinutes % 60L
     return when {
-        hours > 0L -> "${hours}h ${minutes}m rest."
-        totalMinutes > 0L -> "$totalMinutes min rest."
-        else -> "<1 min rest."
+        hours > 0L -> context.getString(R.string.remaining_hours_mins, hours, minutes)
+        totalMinutes > 0L -> context.getString(R.string.remaining_mins, totalMinutes)
+        else -> context.getString(R.string.remaining_less_than_min)
     }
 }

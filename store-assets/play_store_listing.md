@@ -1,16 +1,16 @@
 # WearMP3 — Ficha de Google Play Store (ES / EN)
 
 ## Archivos del paquete de publicación
-- **AAB Móvil firmado (`versionCode 1001`):** `mobile/build/outputs/bundle/release/mobile-release.aab`
-- **AAB Wear OS firmado (`versionCode 2001`):** `wear/build/outputs/bundle/release/wear-release.aab`
+- **AAB Móvil firmado (`1.0.1`, `versionCode 1002`):** `mobile/build/outputs/bundle/release/mobile-release.aab`
+- **AAB Wear OS firmado (`1.0.1`, `versionCode 2002`):** `wear/build/outputs/bundle/release/wear-release.aab`
 - **Icono (512×512 PNG):** `store-assets/icon_512x512.png`
-- **Gráfico de funciones (1024×500 PNG):** `store-assets/feature_graphic_1024x500.png`
+- **Gráfico de funciones (1024×500 PNG):** `store-assets/feature_graphic_1024x500.png` (EN: `store-assets/en-US/feature_graphic_1024x500.png`)
 - **Capturas móvil (1080×1920 PNG):**
-  - `store-assets/phone_01_send.png`
-  - `store-assets/phone_02_watch.png`
+  - ES: `store-assets/phone_01_send.png`, `store-assets/phone_02_watch.png`
+  - EN: `store-assets/en-US/phone_01_send.png`, `store-assets/en-US/phone_02_watch.png`
 - **Capturas Wear OS (450×450 PNG, opacas, sin marco):**
-  - `store-assets/wear_01_library.png`
-  - `store-assets/wear_02_player.png`
+  - ES: `store-assets/wear_01_library.png`, `store-assets/wear_02_player.png`
+  - EN: `store-assets/en-US/wear_01_library.png`, `store-assets/en-US/wear_02_player.png`
 - **Política de privacidad (ES + EN):** `store-assets/privacy-policy.html`
 
 > Guarda una copia segura de `upload-keystore.jks` y `keystore.properties` fuera del repositorio. Nunca los subas a Git.

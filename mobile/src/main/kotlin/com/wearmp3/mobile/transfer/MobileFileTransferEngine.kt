@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import com.wearmp3.mobile.R
 import com.wearmp3.shared.WearDataPaths
 import com.wearmp3.shared.model.CancelTransferRequest
 import com.wearmp3.shared.model.FallbackChannelRequest
@@ -121,7 +122,7 @@ class MobileFileTransferEngine(
             _sessionState.update {
                 it.copy(
                     isActive = false,
-                    errorMessage = t.message ?: "No se pudo iniciar el servidor local",
+                    errorMessage = t.message ?: appContext.getString(R.string.error_start_server),
                 )
             }
             stopForegroundService()
@@ -140,7 +141,7 @@ class MobileFileTransferEngine(
             _sessionState.update {
                 it.copy(
                     isActive = false,
-                    errorMessage = t.message ?: "No se pudo contactar con el reloj",
+                    errorMessage = t.message ?: appContext.getString(R.string.error_contact_watch),
                 )
             }
             stopForegroundService()
@@ -176,7 +177,7 @@ class MobileFileTransferEngine(
         val job = scope.launch {
             try {
                 val inputStream = contentResolver.openInputStream(item.contentUriString.toUri())
-                    ?: error("No se pudo abrir el archivo MP3")
+                    ?: error(appContext.getString(R.string.error_open_mp3))
                 inputStream.use { stream ->
                     dataLayerClient.streamFileOverChannel(
                         nodeId = targetNodeId,
@@ -206,7 +207,7 @@ class MobileFileTransferEngine(
                         totalBytes = item.metadata.sizeBytes,
                         status = TransferStatus.FAILED,
                         transport = TransferTransport.BLUETOOTH_CHANNEL,
-                        errorMessage = t.message ?: "Error en fallback Bluetooth",
+                        errorMessage = t.message ?: appContext.getString(R.string.error_bluetooth_fallback),
                     ),
                 )
             } finally {

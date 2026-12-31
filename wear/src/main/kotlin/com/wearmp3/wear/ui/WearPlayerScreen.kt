@@ -22,6 +22,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -46,6 +48,7 @@ import com.google.android.horologist.media.ui.components.controls.SeekButtonIncr
 import com.google.android.horologist.media.ui.components.display.TextMediaDisplay
 import com.google.android.horologist.media.ui.screens.player.PlayerScreen
 import com.google.android.horologist.media.ui.state.model.TrackPositionUiModel
+import com.wearmp3.wear.R
 import com.wearmp3.wear.playback.AudioOffloadController
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -61,6 +64,7 @@ fun WearPlayerScreen(
     onDeleteEpisode: (String) -> Unit,
     onDeletedNavigateBack: () -> Unit,
 ) {
+    val context = LocalContext.current
     val volumeViewModel: VolumeViewModel = viewModel(factory = VolumeViewModel.Factory)
     val volumeUiState by volumeViewModel.volumeUiState.collectAsStateWithLifecycle()
     val audioOutput by volumeViewModel.audioOutput.collectAsStateWithLifecycle()
@@ -73,9 +77,15 @@ fun WearPlayerScreen(
 
     val speedLabel = AudioOffloadController.formatSpeed(uiState.playbackSpeed)
     val subtitle = buildString {
-        append(formatRemainingTime(uiState.positionMs, uiState.durationMs))
+        append(formatRemainingTime(context, uiState.positionMs, uiState.durationMs))
         append(" · ")
-        append(if (uiState.isAudioOffloadActive) "Offload" else speedLabel)
+        append(
+            if (uiState.isAudioOffloadActive) {
+                stringResource(R.string.label_offload)
+            } else {
+                speedLabel
+            },
+        )
     }
 
     val trackPositionUiModel = if (uiState.durationMs > 0L) {
@@ -106,7 +116,7 @@ fun WearPlayerScreen(
         PlayerScreen(
             mediaDisplay = {
                 TextMediaDisplay(
-                    title = uiState.title.ifBlank { "Sin episodio" },
+                    title = uiState.title.ifBlank { stringResource(R.string.no_episode) },
                     subtitle = subtitle,
                 )
             },
@@ -157,7 +167,7 @@ fun WearPlayerScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.DeleteOutline,
-                            contentDescription = "Borrar episodio",
+                            contentDescription = stringResource(R.string.action_delete_episode),
                             modifier = Modifier.size(18.dp),
                         )
                     }
@@ -178,7 +188,7 @@ fun WearPlayerScreen(
         Alert(
             title = {
                 Text(
-                    text = "¿Borrar episodio?",
+                    text = stringResource(R.string.dialog_delete_title),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.title3,
                 )
@@ -191,7 +201,7 @@ fun WearPlayerScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Close,
-                        contentDescription = "Cancelar",
+                        contentDescription = stringResource(R.string.action_cancel),
                     )
                 }
             },
@@ -209,7 +219,7 @@ fun WearPlayerScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Check,
-                        contentDescription = "Borrar",
+                        contentDescription = stringResource(R.string.action_delete),
                     )
                 }
             },

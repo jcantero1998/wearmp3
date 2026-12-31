@@ -47,24 +47,24 @@ object EpisodeFileCommitter {
         expectedSha256: String?,
     ): CommitResult {
         if (!tempFile.exists()) {
-            return CommitResult.Failure("Archivo temporal inexistente: ${tempFile.name}")
+            return CommitResult.Failure("Missing temp file: ${tempFile.name}")
         }
 
         val actualSize = tempFile.length()
         if (expectedSizeBytes != null && expectedSizeBytes > 0L && actualSize != expectedSizeBytes) {
             tempFile.delete()
             return CommitResult.Failure(
-                "Tamaño inválido: esperado $expectedSizeBytes, recibido $actualSize",
+                "Invalid file size: expected $expectedSizeBytes, got $actualSize",
             )
         }
 
         if (!expectedSha256.isNullOrBlank()) {
             val actualHash = runCatching { computeSha256(tempFile) }.getOrElse {
-                return CommitResult.Failure("No se pudo calcular SHA-256: ${it.message}")
+                return CommitResult.Failure("Could not compute SHA-256: ${it.message}")
             }
             if (!actualHash.equals(expectedSha256, ignoreCase = true)) {
                 tempFile.delete()
-                return CommitResult.Failure("SHA-256 no coincide")
+                return CommitResult.Failure("SHA-256 mismatch")
             }
         }
 
@@ -89,7 +89,7 @@ object EpisodeFileCommitter {
             if (tempFile.renameTo(finalFile)) {
                 CommitResult.Success(finalFile = finalFile, sizeBytes = finalFile.length())
             } else {
-                CommitResult.Failure("Error al renombrar atómicamente: ${t.message}")
+                CommitResult.Failure("Atomic rename failed: ${t.message}")
             }
         }
     }

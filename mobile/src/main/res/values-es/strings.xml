@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WearMP3</string>
+
+    <!-- Navigation & top bar -->
+    <string name="status_connected">Conectado</string>
+    <string name="status_disconnected">Sin reloj</string>
+    <string name="tab_send_to_watch">Enviar al reloj</string>
+    <string name="tab_on_watch">En el reloj</string>
+    <string name="permissions_pending_message">Permisos de notificación / red local pendientes</string>
+    <string name="action_grant">Conceder</string>
+
+    <!-- Send to watch tab -->
+    <string name="watch_not_connected">Reloj no conectado</string>
+    <string name="watch_ready_subtitle">Listo para transferir por Wi-Fi local (con fallback Bluetooth)</string>
+    <string name="watch_disconnected_subtitle">Comprueba que WearMP3 esté instalado y vinculado en tu Pixel Watch</string>
+    <string name="transport_wifi_fast">Wi-Fi (rápido)</string>
+    <string name="transport_bluetooth_fallback">Bluetooth (fallback)</string>
+    <string name="transport_wifi_short">Wi-Fi</string>
+    <string name="transport_bluetooth_short">Bluetooth</string>
+    <string name="action_pick_mp3">Seleccionar MP3</string>
+    <string name="action_send_to_watch">Enviar al reloj</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_remove">Quitar</string>
+    <string name="empty_queue_title">Sin audios en cola</string>
+    <string name="empty_queue_body">Pulsa \"Seleccionar MP3\" o comparte audios desde Telegram, tu navegador o gestor de archivos.</string>
+    <string name="transfer_status_queued">En cola</string>
+    <string name="transfer_status_connecting">Conectando</string>
+    <string name="transfer_status_transferring">Transfiriendo</string>
+    <string name="transfer_status_completed">Completado</string>
+    <string name="transfer_status_fallback">Cambiando a Bluetooth</string>
+    <string name="transfer_status_failed">Error</string>
+    <string name="transfer_status_cancelled">Cancelado</string>
+    <string name="transfer_progress_line">%1$s · %2$s</string>
+
+    <!-- On watch tab -->
+    <string name="watch_storage_title">Almacenamiento del reloj</string>
+    <string name="watch_storage_summary">%1$s libres de %2$s · %3$s</string>
+    <string name="watch_storage_pending">Pendiente de sincronización · %1$s</string>
+    <string name="action_sync">Sincronizar</string>
+    <string name="watch_library_empty_title">Biblioteca del reloj vacía</string>
+    <string name="watch_library_empty_body">Cuando transfieras episodios, aparecerán aquí con su progreso de escucha y espacio libre.</string>
+    <string name="dialog_delete_title">¿Borrar del reloj?</string>
+    <string name="dialog_delete_message">Se eliminará \"%1$s\" del almacenamiento del reloj.</string>
+    <string name="action_delete">Borrar</string>
+    <string name="content_desc_delete_watch">Borrar del reloj</string>
+    <string name="episode_completed">Completado</string>
+
+    <!-- Time formatting -->
+    <string name="duration_unknown_min">-- min</string>
+    <string name="remaining_hours_mins">%1$dh %2$dm rest.</string>
+    <string name="remaining_mins">%1$d min rest.</string>
+    <string name="remaining_less_than_min">&lt;1 min rest.</string>
+
+    <!-- Plurals -->
+    <plurals name="audios_added_to_queue">
+        <item quantity="one">1 audio añadido a la cola.</item>
+        <item quantity="other">%1$d audios añadidos a la cola.</item>
+    </plurals>
+    <plurals name="episode_count">
+        <item quantity="one">%1$d episodio</item>
+        <item quantity="other">%1$d episodios</item>
+    </plurals>
+
+    <!-- ViewModel & status messages -->
+    <string name="msg_import_failed">No se pudieron leer los archivos seleccionados.</string>
+    <string name="msg_connect_watch_first">Conecta tu Pixel Watch antes de enviar.</string>
+    <string name="msg_select_at_least_one">Selecciona al menos un archivo MP3.</string>
+    <string name="msg_watch_not_connected_delete">Reloj no conectado para borrar el episodio.</string>
+    <string name="msg_delete_request_sent">Solicitud de borrado enviada al reloj.</string>
+    <string name="msg_delete_request_error">Error enviando borrado: %1$s</string>
+    <string name="msg_watch_not_connected">Reloj no conectado.</string>
+    <string name="msg_sync_requested">Sincronización solicitada.</string>
+    <string name="msg_sync_error">No se pudo sincronizar: %1$s</string>
+
+    <!-- Foreground notification & transfer errors -->
+    <string name="notification_channel_transfers">Transferencias WearMP3</string>
+    <string name="notification_transfer_title">WearMP3 · %1$s</string>
+    <string name="notification_transfer_progress">%1$d/%2$d archivos · %3$d%%</string>
+    <string name="notification_transfer_preparing">Preparando transferencia…</string>
+    <string name="error_start_server">No se pudo iniciar el servidor local</string>
+    <string name="error_contact_watch">No se pudo contactar con el reloj</string>
+    <string name="error_open_mp3">No se pudo abrir el archivo MP3</string>
+    <string name="error_bluetooth_fallback">Error en fallback Bluetooth</string>
+</resources>
