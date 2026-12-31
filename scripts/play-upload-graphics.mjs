@@ -480,7 +480,7 @@ async function main() {
         await call(
           'edits.commit',
           'POST',
-          `${API}/${pkg}/edits/${editId}:commit?changesNotSentForReview=false`,
+          `${API}/${pkg}/edits/${editId}:commit`,
           token,
         );
       } catch (e) {
