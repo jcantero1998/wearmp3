@@ -1,1 +1,0 @@
-Send MP3 podcasts over Wi-Fi to Wear OS and listen while running phone-free.

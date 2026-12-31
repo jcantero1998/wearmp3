@@ -1,0 +1,86 @@
+name: Play Store Graphics
+
+on:
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: 'Idiomas Play Store (en-US, es-ES, auto o separados por coma)'
+        required: false
+        default: 'en-US'
+        type: string
+      include_feature_graphic:
+        description: 'Reemplazar grafico de funciones (1024x500)'
+        required: false
+        default: true
+        type: boolean
+      include_screenshots:
+        description: 'Reemplazar capturas de telefono (1080x1920)'
+        required: false
+        default: true
+        type: boolean
+      include_wear:
+        description: 'Reemplazar capturas Wear OS (450x450)'
+        required: false
+        default: true
+        type: boolean
+      send_for_review:
+        description: 'Enviar automaticamente a revision (false para no reiniciar la revision en curso)'
+        required: false
+        default: false
+        type: boolean
+      dry_run:
+        description: 'Validar contra Play API sin guardar cambios'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  upload-graphics:
+    name: Upload Play Store Graphics
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Upload graphics to Google Play Console
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          INPUT_LANGUAGES: ${{ inputs.languages }}
+          INPUT_INCLUDE_FEATURE_GRAPHIC: ${{ inputs.include_feature_graphic }}
+          INPUT_INCLUDE_SCREENSHOTS: ${{ inputs.include_screenshots }}
+          INPUT_INCLUDE_WEAR: ${{ inputs.include_wear }}
+          INPUT_SEND_FOR_REVIEW: ${{ inputs.send_for_review }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SERVICE_ACCOUNT_JSON}" ]; then
+            echo "::error::Falta el secret PLAY_SERVICE_ACCOUNT_JSON en GitHub (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+          DRY_FLAG=""
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          node scripts/play-upload-graphics.mjs \
+            --package com.wearmp3.app \
+            --assets-dir store-assets \
+            --languages "${INPUT_LANGUAGES:-en-US}" \
+            --include-feature-graphic "${INPUT_INCLUDE_FEATURE_GRAPHIC}" \
+            --include-screenshots "${INPUT_INCLUDE_SCREENSHOTS}" \
+            --include-wear "${INPUT_INCLUDE_WEAR}" \
+            --send-for-review "${INPUT_SEND_FOR_REVIEW}" \
+            ${DRY_FLAG}
