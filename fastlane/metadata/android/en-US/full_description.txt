@@ -1,0 +1,16 @@
+WearMP3 transfers MP3 podcasts and audio files from your phone to your Wear OS watch in seconds over local Wi-Fi so you can run phone-free with reliable offline playback.
+
+• Fast local Wi-Fi transfers with resume
+Skip slow Bluetooth queues. Your phone runs a temporary authenticated local HTTP server with HTTP Range resume support and streams MP3s directly to your watch.
+
+• Automatic Bluetooth fallback
+When Wi-Fi is unavailable or isolated, WearMP3 automatically falls back to Bluetooth ChannelClient streaming.
+
+• Built for running
+Powered by Media3 and Horologist Media UI with big -15s / Play-Pause / +30s controls, rotary crown volume, quick Bluetooth audio output switching, 1.0x / 1.2x / 1.5x speed, and 1.0x Audio Offload for battery efficiency alongside GPS.
+
+• Speech ducking & crash-safe resume
+Running pace cues duck audio without interrupting your episode. Playback position is saved every 5 seconds in Room, with optional auto-delete at 98% completion.
+
+• 100% private and local
+No accounts, no ads, no analytics, and no cloud servers.

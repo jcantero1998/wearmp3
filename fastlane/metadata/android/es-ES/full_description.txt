@@ -1,0 +1,16 @@
+WearMP3 te permite transferir tus podcasts y audios en MP3 desde el móvil a tu reloj Wear OS en segundos por Wi-Fi local y reproducirlos de forma independiente mientras sales a correr sin llevar el teléfono.
+
+• Transferencias ultrarrápidas por Wi-Fi local
+Olvídate de esperar minutos por Bluetooth. El móvil levanta un servidor HTTP temporal y seguro (con token efímero por sesión) y el reloj descarga los MP3 directamente con soporte para reanudación automática ante cortes.
+
+• Fallback automático a Bluetooth
+Si estás fuera de tu red Wi-Fi o en una red aislada, WearMP3 cambia automáticamente a transferencia por canal Bluetooth sin que pierdas la cola.
+
+• Reproducción optimizada para correr
+Reproductor basado en Media3 y Horologist con controles grandes (-15s, Play/Pausa, +30s), volumen en la corona rotatoria, acceso rápido a salida de auriculares Bluetooth, velocidad configurable (1.0x, 1.2x, 1.5x) y Audio Offload a 1.0x para máxima autonomía con GPS activo.
+
+• Audio Focus y progreso persistente
+Los avisos de ritmo de tus apps de running atenúan suavemente el audio sin cortarlo. Tu posición exacta se guarda automáticamente cada 5 segundos y al pausar, e incluye borrado automático opcional al completar el 98% del episodio.
+
+• Privacidad 100% local
+Sin cuentas, sin anuncios, sin servidores externos y sin permisos invasivos: selecciona tus MP3 con el selector del sistema o compártelos directamente desde Telegram, navegador o gestor de archivos.

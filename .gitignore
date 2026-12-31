@@ -17,3 +17,11 @@ keystore.properties
 # Netlify local link state
 .netlify/
 privacy-site/*.mp4
+
+# Google Play API & Fastlane local artifacts
+*service-account*.json
+play-service-account.json
+vendor/bundle/
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/test_output/
